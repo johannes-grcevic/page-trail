@@ -28,7 +28,7 @@ app.use(express.static('public'));
 
 app.use(express.json());
 
-app.use('/api/tasks', authenticate, booksRouter);
+app.use('/api/books', authenticate, booksRouter);
 
 app.use('/api/users', usersRouter);
 
