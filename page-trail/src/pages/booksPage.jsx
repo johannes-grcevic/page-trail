@@ -1,7 +1,7 @@
 import Book from '../components/Book';
 import AddBookForm from '../components/Form';
 import { useState, useEffect } from 'react';
-import { getTasks, addTask, deleteTask, updateTask } from "../api/page-trail-api";
+import { getBooks, addBook, deleteBook, updateBook } from "../api/page-trail-api";
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
 
@@ -10,7 +10,7 @@ function BooksPage() {
     const [bookState, setBookState] = useState({ books: [] });
 
     useEffect(() => {
-        getTasks().then(books => {
+        getBooks().then(books => {
             setBookState({ books: books });
         });
     }, []);
@@ -21,12 +21,10 @@ function BooksPage() {
         description: "",
     });
 
-    //console.log(formState);
-
     const doneHandler = (bookIndex) => {
         const books = [...bookState.books];
         books[bookIndex].done = !books[bookIndex].done;
-        updateTask(books[bookIndex]);
+        updateBook(books[bookIndex]);
         setBookState({ books });
     }
 
@@ -34,7 +32,7 @@ function BooksPage() {
         const books = [...bookState.books];
         const id = books[bookIndex]._id;
         books.splice(bookIndex, 1);
-        deleteTask(id);
+        deleteBook(id);
         setBookState({ books });
     }
 
@@ -61,7 +59,7 @@ function BooksPage() {
         event.preventDefault();
         const books = bookState.books ? [...bookState.books] : [];
         const form = { ...formState };
-        const newBook = await addTask(form);
+        const newBook = await addBook(form);
         books.push(newBook);
         setBookState({ books });
     }
