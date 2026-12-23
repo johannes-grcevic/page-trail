@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 
 const Schema = mongoose.Schema;
 
-const TaskSchema = new Schema({
+const BookSchema = new Schema({
   title: { type: String, require: true },
   author: { type: String, required: true },
   description: String,
@@ -15,9 +15,9 @@ const TaskSchema = new Schema({
   },
 });
 
-const dateValidator = (date) => {
-  return date > new Date();
+const readValidator = (read) => {
+  return read != true;
 }
-TaskSchema.path("deadline").validate(dateValidator);
+BookSchema.path("read").validate(readValidator);
 
-export default mongoose.model('Task', TaskSchema);
+export default mongoose.model('Book', BookSchema);
