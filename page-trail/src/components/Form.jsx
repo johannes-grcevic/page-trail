@@ -46,6 +46,16 @@ const AddBookForm = (props) => {
       </div>
 
       <div>
+        <TextField
+          name="image_url"
+          id="outlined-multiline-static"
+          label="Image URL"
+          slotProps={{ inputLabel: { shrink: true } }}
+          onChange={(event) => props.change(event)}
+        />
+      </div>
+
+      <div>
         <Button
           type="submit"
           variant="contained"

@@ -19,6 +19,7 @@ function BooksPage() {
         title: "",
         author: "",
         description: "",
+        image_url: ""
     });
 
     const doneHandler = (bookIndex) => {
@@ -48,6 +49,9 @@ function BooksPage() {
                 break;
             case "description":
                 form.description = event.target.value;
+                break;
+            case "image_url":
+                form.image_url = event.target.value;
                 break;
             default:
                 form = formState;
@@ -81,6 +85,7 @@ function BooksPage() {
                             title={book.title}
                             author={book.author}
                             description={book.description}
+                            image_url={book.image_url}
                             read={book.read}
                             markRead={() => doneHandler(index)}
                             deleteBook={() => deleteHandler(index)}

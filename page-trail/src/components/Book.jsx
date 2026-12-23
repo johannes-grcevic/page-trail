@@ -6,6 +6,7 @@ import CardContent from '@mui/material/CardContent';
 import CardHeader from '@mui/material/CardHeader';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
+import CardMedia from '@mui/material/CardMedia';
 
 const Book = (props) => {
 
@@ -41,13 +42,12 @@ const Book = (props) => {
                             padding: '20px'
                         }}
                     >
-                        <Typography
-                            component="p"
-                            variant="subtitle2"
-                            color="text.primary"
-                        >
-                            Author: {props.author}
-                        </Typography>
+                        <CardMedia
+                            component="img"
+                            height="140"
+                            image={props.image_url}
+                            alt={props.title}
+                        />
                     </Box>
 
                     <Typography

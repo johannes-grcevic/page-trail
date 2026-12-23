@@ -6,6 +6,7 @@ const BookSchema = new Schema({
   title: { type: String, require: true },
   author: { type: String, required: true },
   description: String,
+  image_url: String,
   read: Boolean,
   created_at: Date,
   updated_at: Date,
