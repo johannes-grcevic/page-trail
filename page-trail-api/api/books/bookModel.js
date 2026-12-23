@@ -4,10 +4,9 @@ const Schema = mongoose.Schema;
 
 const TaskSchema = new Schema({
   title: { type: String, require: true },
+  author: { type: String, required: true },
   description: String,
-  deadline: Date,
-  done: Boolean,
-  priority: { type: String, enum: ["Low", "Medium", "High"], required: true },
+  read: Boolean,
   created_at: Date,
   updated_at: Date,
   userId: {
