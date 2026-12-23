@@ -24,7 +24,7 @@ function BooksPage() {
 
     const doneHandler = (bookIndex) => {
         const books = [...bookState.books];
-        books[bookIndex].done = !books[bookIndex].done;
+        books[bookIndex].read = !books[bookIndex].read;
         updateBook(books[bookIndex]);
         setBookState({ books });
     }

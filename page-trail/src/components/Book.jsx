@@ -71,7 +71,7 @@ const Book = (props) => {
                         color="success"
                         onClick={props.markRead}
                     >
-                        Done
+                        Read
                     </Button>
 
                     <Button
