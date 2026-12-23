@@ -1,6 +1,6 @@
-export const getTasks = async () => {
+export const getBooks = async () => {
     const response = await fetch(
-        `http://localhost:8080/api/tasks`, {
+        `http://localhost:8080/api/books`, {
         headers: {
             'Authorization': window.localStorage.getItem('token')
         }
@@ -9,9 +9,9 @@ export const getTasks = async () => {
     return response.json();
 };
 
-export const addTask = async (data) => {
+export const addBook = async (data) => {
     const res = await fetch(
-        `http://localhost:8080/api/tasks`,
+        `http://localhost:8080/api/books`,
         {
             method: 'POST',
             headers: {
@@ -24,9 +24,9 @@ export const addTask = async (data) => {
     return res.json();
 };
 
-export const deleteTask = async (id) => {
+export const deleteBook = async (id) => {
     const res = fetch(
-        `http://localhost:8080/api/tasks/${id}`,
+        `http://localhost:8080/api/books/${id}`,
         {
             method: 'DELETE',
             headers: {
@@ -37,9 +37,9 @@ export const deleteTask = async (id) => {
     return res;
 };
 
-export const updateTask = async (data) => {
+export const updateBook = async (data) => {
     const res = await fetch(
-        `http://localhost:8080/api/tasks/${data._id}`,
+        `http://localhost:8080/api/books/${data._id}`,
         {
             method: 'PUT',
             headers: {
