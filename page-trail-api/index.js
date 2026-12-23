@@ -1,6 +1,6 @@
 import dotenv from 'dotenv';
 import express from 'express';
-import tasksRouter from './api/tasks';
+import booksRouter from './api/books';
 import './db';
 import cors from 'cors';
 import usersRouter from './api/users';
@@ -28,7 +28,7 @@ app.use(express.static('public'));
 
 app.use(express.json());
 
-app.use('/api/tasks', authenticate, tasksRouter);
+app.use('/api/tasks', authenticate, booksRouter);
 
 app.use('/api/users', usersRouter);
 
