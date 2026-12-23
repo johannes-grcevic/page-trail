@@ -44,7 +44,6 @@ const Book = (props) => {
                     >
                         <CardMedia
                             component="img"
-                            height="140"
                             image={props.image_url}
                             alt={props.title}
                         />
