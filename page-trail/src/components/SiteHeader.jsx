@@ -23,7 +23,7 @@ const Header = () => {
           <Box component="nav" sx={{ display: "flex", gap: 3 }}>
             {context.isAuthenticated ? (
               <>
-                <Button color="inherit" component={Link} to="/tasks">
+                <Button color="inherit" component={Link} to="/books">
                   Books
                 </Button>
                 <Button color="inherit" component={Link} to="/profile">

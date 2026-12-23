@@ -6,9 +6,8 @@ import CardContent from '@mui/material/CardContent';
 import CardHeader from '@mui/material/CardHeader';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
-import Chip from '@mui/material/Chip';
 
-const Task = (props) => {
+const Book = (props) => {
 
     return (
         <Grid
@@ -17,12 +16,13 @@ const Task = (props) => {
         >
             <Card
                 sx={{
-                    backgroundColor: props.done ? 'lightgrey' : '#e1bee7',
+                    backgroundColor: props.read ? 'lightgrey' : '#e1bee7',
                     padding: '20px'
                 }}
             >
                 <CardHeader
                     title={props.title}
+                    subheader={props.author}
                     sx={{
                         backgroundColor: '#f3e5f5',
                         borderRadius: '10px',
@@ -46,26 +46,8 @@ const Task = (props) => {
                             variant="subtitle2"
                             color="text.primary"
                         >
-                            Due: {props.deadline}
+                            Author: {props.author}
                         </Typography>
-                    </Box>
-
-                    <Box
-                        sx={{
-                            display: 'flex',
-                            justifyContent: 'center',
-                            padding: '10px',
-                            mb: '20px'
-                        }}
-                    >
-                        <Chip
-                            label={props.priority}
-                            sx={{
-                                backgroundColor:
-                                    props.priority === "Low" ? 'green' :
-                                        props.priority === "Medium" ? 'goldenrod' : 'red'
-                            }}
-                        />
                     </Box>
 
                     <Typography
@@ -88,7 +70,7 @@ const Task = (props) => {
                         variant="contained"
                         size="small"
                         color="success"
-                        onClick={props.markDone}
+                        onClick={props.markRead}
                     >
                         Done
                     </Button>
@@ -97,7 +79,7 @@ const Task = (props) => {
                         variant="contained"
                         size="small"
                         color="error"
-                        onClick={props.deleteTask}
+                        onClick={props.deleteBook}
                     >
                         Delete
                     </Button>
@@ -107,4 +89,4 @@ const Task = (props) => {
     )
 }
 
-export default Task;
+export default Book;
