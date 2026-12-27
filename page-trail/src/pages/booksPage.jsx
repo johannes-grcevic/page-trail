@@ -22,7 +22,7 @@ function BooksPage() {
         image_url: ""
     });
 
-    const doneHandler = (bookIndex) => {
+    const readHandler = (bookIndex) => {
         const books = [...bookState.books];
         books[bookIndex].read = !books[bookIndex].read;
         updateBook(books[bookIndex]);
@@ -87,7 +87,7 @@ function BooksPage() {
                             description={book.description}
                             image_url={book.image_url}
                             read={book.read}
-                            markRead={() => doneHandler(index)}
+                            markRead={() => readHandler(index)}
                             deleteBook={() => deleteHandler(index)}
                         />
                     ))}

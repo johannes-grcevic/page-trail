@@ -26,6 +26,9 @@ const Header = () => {
                 <Button color="inherit" component={Link} to="/books">
                   Books
                 </Button>
+                <Button color="inherit" component={Link} to="/reading">
+                  Reading
+                </Button>
                 <Button color="inherit" component={Link} to="/profile">
                   Profile
                 </Button>
