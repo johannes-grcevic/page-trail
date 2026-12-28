@@ -9,7 +9,6 @@ import Typography from '@mui/material/Typography';
 import CardMedia from '@mui/material/CardMedia';
 
 const Book = (props) => {
-
     return (
         <Grid
             key={props.id}
@@ -81,6 +80,13 @@ const Book = (props) => {
                         onClick={props.deleteBook}
                     >
                         Delete
+                    </Button>
+                    <Button
+                        variant="contained"
+                        size="small"
+                        color="primary"
+                        onClick={props.toggleReading}>
+                        {props.reading ? 'Stop Reading' : 'Start Reading'}
                     </Button>
                 </CardActions>
             </Card>

@@ -22,7 +22,7 @@ function BooksPage() {
         image_url: ""
     });
 
-    const readHandler = (bookIndex) => {
+    const markReadHandler = (bookIndex) => {
         const books = [...bookState.books];
         books[bookIndex].read = !books[bookIndex].read;
         updateBook(books[bookIndex]);
@@ -36,6 +36,20 @@ function BooksPage() {
         deleteBook(id);
         setBookState({ books });
     }
+
+    const readingHandler = async (bookIndex) => {
+        const book = bookState.books[bookIndex];
+        const updatedBook = { ...book, reading: !book.reading };
+        await updateBook(updatedBook);
+
+        // Update the state with the modified book
+        setBookState(index => ({
+            ...index,
+            books: index.books.map(book =>
+                book._id === updatedBook._id ? updatedBook : book
+            )
+        }));
+    };
 
     const formChangeHandler = (event) => {
         let form = { ...formState };
@@ -87,8 +101,10 @@ function BooksPage() {
                             description={book.description}
                             image_url={book.image_url}
                             read={book.read}
-                            markRead={() => readHandler(index)}
+                            reading={book.reading}
+                            markRead={() => markReadHandler(index)}
                             deleteBook={() => deleteHandler(index)}
+                            toggleReading={() => readingHandler(index)}
                         />
                     ))}
                 </Grid>

@@ -8,6 +8,7 @@ const BookSchema = new Schema({
   description: String,
   image_url: String,
   read: Boolean,
+  reading: Boolean,
   created_at: Date,
   updated_at: Date,
   userId: {
