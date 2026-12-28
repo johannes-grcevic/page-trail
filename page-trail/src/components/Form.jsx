@@ -8,7 +8,7 @@ const AddBookForm = (props) => {
     <Box
       component="form"
       sx={{
-        '& .MuiOutlinedInput-root': { m: 1, width: '30ch' },
+        '& .MuiOutlinedInput-root': { m: 1, width: '20em', borderRadius: '5px' },
       }}
       onSubmit={props.submit}
     >

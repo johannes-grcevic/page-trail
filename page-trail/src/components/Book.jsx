@@ -66,6 +66,15 @@ const Book = (props) => {
                         padding: '20px'
                     }}
                 >
+
+                    <Button
+                        variant="contained"
+                        size="small"
+                        color="primary"
+                        onClick={props.toggleReading}>
+                        {props.reading ? 'Stop Reading' : 'Start Reading'}
+                    </Button>
+                    
                     <Button
                         variant="contained"
                         size="small"
@@ -82,13 +91,6 @@ const Book = (props) => {
                         onClick={props.deleteBook}
                     >
                         Delete
-                    </Button>
-                    <Button
-                        variant="contained"
-                        size="small"
-                        color="primary"
-                        onClick={props.toggleReading}>
-                        {props.reading ? 'Stop Reading' : 'Start Reading'}
                     </Button>
                 </CardActions>
             </Card>
