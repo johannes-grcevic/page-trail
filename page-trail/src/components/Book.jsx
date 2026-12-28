@@ -16,7 +16,7 @@ const Book = (props) => {
         >
             <Card
                 sx={{
-                    backgroundColor: props.read ? 'lightgrey' : '#e1bee7',
+                    backgroundColor: props.read ? '#023e8a' : '#48cae4',
                     padding: '20px'
                 }}
             >
@@ -24,7 +24,7 @@ const Book = (props) => {
                     title={props.title}
                     subheader={props.author}
                     sx={{
-                        backgroundColor: '#f3e5f5',
+                        backgroundColor: '#90e0ef',
                         borderRadius: '10px',
                         padding: '20px',
                         textAlign: 'center'
@@ -45,13 +45,15 @@ const Book = (props) => {
                             component="img"
                             image={props.image_url}
                             alt={props.title}
+                            sx={{
+                                borderRadius: '5px',
+                            }}
                         />
                     </Box>
 
                     <Typography
                         component="p"
                         variant="subtitle1"
-                        align="center"
                         sx={{ fontStyle: 'italic' }}
                     >
                         {props.description}
